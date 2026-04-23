@@ -1,0 +1,131 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vmin, 10px);
+  width: 100%;
+  max-width: min(560px, 96vw);
+  margin-inline: auto;
+}
+
+.row {
+  display: flex;
+  gap: clamp(4px, 1vmin, 8px);
+  justify-content: center;
+  transform-style: preserve-3d;
+  perspective: 900px;
+}
+
+.rowCells {
+  display: flex;
+  gap: clamp(4px, 1vmin, 8px);
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform-origin: center;
+}
+
+.cell {
+  width: clamp(44px, 12vmin, 64px);
+  height: clamp(44px, 12vmin, 64px);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(22px, 5.5vmin, 34px);
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.cellFilled {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.cellCorrect {
+  background: #538d4e;
+  border-color: #538d4e;
+  color: #fff;
+}
+
+.cellPresent {
+  background: #b59f3b;
+  border-color: #b59f3b;
+  color: #fff;
+}
+
+.cellAbsent {
+  background: #3a3a3c;
+  border-color: #3a3a3c;
+  color: #fff;
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vmin, 10px);
+  width: 100%;
+  max-width: min(560px, 96vw);
+  margin-inline: auto;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.keyboardRow {
+  display: flex;
+  gap: clamp(4px, 0.8vmin, 6px);
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.key {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: clamp(40px, 7vh, 58px);
+  padding: 0 clamp(4px, 1vmin, 8px);
+  border: none;
+  border-radius: 5px;
+  font-size: clamp(12px, 3.2vmin, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: #818384;
+  transition: filter 0.15s ease;
+}
+
+.key:active {
+  filter: brightness(0.92);
+}
+
+.keyWide {
+  flex: 1.35 1 auto;
+  font-size: clamp(11px, 2.8vmin, 14px);
+}
+
+.keyCorrect {
+  background: #538d4e;
+}
+
+.keyPresent {
+  background: #b59f3b;
+}
+
+.keyAbsent {
+  background: #3a3a3c;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(30, 30, 32, 0.92);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}

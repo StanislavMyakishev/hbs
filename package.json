@@ -1,0 +1,51 @@
+{
+  "name": "hbs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -b --noEmit",
+    "quality:check": "yarn format && yarn lint:fix && yarn typecheck"
+  },
+  "packageManager": "yarn@4.14.1",
+  "dependencies": {
+    "@ant-design/icons": "6.1.1",
+    "@ant-design/v5-patch-for-react-19": "1.0.3",
+    "antd": "6.3.6",
+    "framer-motion": "12.38.0",
+    "leaflet": "1.9.4",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-intl": "10.1.2",
+    "react-leaflet": "5.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@types/eslint-plugin-jsx-a11y": "6.10.1",
+    "@types/leaflet": "1.9.21",
+    "@types/node": "25.6.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "eslint": "9.39.4",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-import-resolver-typescript": "4.4.4",
+    "eslint-plugin-import-x": "4.16.2",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.2",
+    "globals": "17.5.0",
+    "prettier": "3.8.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.59.0",
+    "vite": "8.0.10"
+  }
+}

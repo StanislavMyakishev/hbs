@@ -1,0 +1,57 @@
+.track {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  height: min(200dvh, 260vh);
+  background: var(--bg);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 2.5vh, 22px);
+  padding: clamp(12px, 4vw, 24px);
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.15rem, 3.8vw, 1.65rem);
+  font-weight: 600;
+  color: var(--text);
+  flex-shrink: 0;
+  display: inline-block;
+  align-self: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.titleInner {
+  display: inline-block;
+  min-height: 1.2em;
+}
+
+.titleMotion {
+  display: inline-block;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.8vh, 26px);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .track {
+    height: min(210dvh, 270vh);
+  }
+}
