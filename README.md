@@ -23,28 +23,28 @@ Scroll-reveal landing: **React 19**, **Vite 8**, **TypeScript** (strict), **Ant 
 
 ### GitHub Pages build (local check)
 
-The CI build sets `VITE_BASE_PATH` to `/<repository-name>/`. To reproduce locally (replace `hbs` with your repo name):
-
 ```bash
-VITE_BASE_PATH=/hbs/ yarn build
+yarn build && yarn preview
 ```
 
-Then open the preview URL at **`/<repo>/`** (for example `http://localhost:4173/hbs/` after `yarn preview`).
+Then open **`http://localhost:4173/`** (or the URL Vite prints). Same output CI deploys to **`gh-pages`**.
 
 ## GitHub + GitHub Pages
 
 1. Create a repository on GitHub and push this project (include `yarn.lock` and `.yarn/releases/`).
-2. In the repo: **Settings → Pages → Build and deployment → Source**: choose **GitHub Actions**.
-3. Push to **`main`** (or run the **Deploy to GitHub Pages** workflow manually). The workflow in `.github/workflows/deploy-github-pages.yml` builds with `VITE_BASE_PATH=/${{ github.event.repository.name }}/` and publishes `dist`.
-4. After the first successful run, the site is available at:
+2. **Settings → Pages → Build and deployment → Source**: **Deploy from a branch**.
+3. **Branch:** **`gh-pages`**, folder **`/ (root)`**, Save. (CI on `main` updates this branch; see below.)
+4. Push **`main`**. The workflow **Deploy to GitHub Pages** runs `yarn build` and pushes **`dist/`** to **`gh-pages`** via [peaceiris/actions-gh-pages](https://github.com/peaceiris/actions-gh-pages).
 
    `https://<your-username>.github.io/<repository-name>/`
 
-**User or organization site** (`<username>.github.io` repository): set `VITE_BASE_PATH=/` in the workflow (instead of `/${{ github.event.repository.name }}/`) so assets load from the domain root.
+Production builds use **`base: './'`** (see `vite.config.ts`), so assets resolve under a project Pages URL without extra env vars.
 
-**Custom domain**: use `VITE_BASE_PATH=/` and configure the domain in Pages settings.
+**Manual `gh-pages` branch (optional):** after `yarn build` and `cp dist/index.html dist/404.html`, create an orphan branch whose root is the contents of `dist/` (only static files — never commit `node_modules`; keep a `.gitignore` with `node_modules/` and `dist/` on that branch).
 
-Static assets under `public/` are referenced via `import.meta.env.BASE_URL` (see `src/publicUrl.ts`) so they work with a non-root `base`.
+**If the site loads `/src/main.tsx`:** Pages is serving the **wrong folder** (e.g. **`main` / root**). Only **`gh-pages` / (root)** should be selected.
+
+Static files under `public/` use `import.meta.env.BASE_URL` (`src/publicUrl.ts`).
 
 ## Project layout
 
